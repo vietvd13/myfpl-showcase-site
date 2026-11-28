@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="brand/app-icon.png?v=489670f-1795852221">
+<link rel="icon" href="brand/app-icon.png?v=31c00c7-1795852301">
 <title>Toàn cảnh MyFPL</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="site.css?v=489670f-1795852221">
+<link rel="stylesheet" href="site.css?v=31c00c7-1795852301">
 <style>
 /* Layout: trang giới thiệu sản phẩm — mở đầu với bộ ba màn hình, lưới thẻ chức năng, thanh chọn chức năng dính,
    rồi từng chức năng: mô tả + luồng, lưới màn hình. Ưu tiên điện thoại. Token ở site.css (lấy từ src/theme). */
@@ -139,7 +139,8 @@ dialog.viewer[open] .v-info { animation: sheet-in .32s var(--ease-out) .05s back
 .arrows button:hover { color: var(--primary-text); }
 .arrows button:active { transform: scale(.94); }
 .arrows svg { width: 18px; height: 18px; }
-.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px max(var(--gutter), calc((100vw - 1240px) / 2 + 24px)) 32px; scroll-padding-inline: max(var(--gutter), calc((100vw - 1240px) / 2 + 24px)); -webkit-overflow-scrolling: touch; }
+.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 4px 32px; margin-inline: -4px; scroll-padding-inline: 4px; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 64px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 64px), transparent); }
+@media (max-width: 720px) { .rail { margin-right: calc(-1 * var(--gutter-r)); padding-right: var(--gutter-r); mask-image: none; -webkit-mask-image: none; } .rail a { width: 72vw; max-width: 300px; } }
 .rail::-webkit-scrollbar { display: none; }
 .rail a { flex: none; width: 300px; scroll-snap-align: start; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-3); transition: transform .32s var(--ease-out), box-shadow .32s var(--ease-out); }
 .rail a:hover { transform: translateY(-6px); box-shadow: var(--shadow-4); }
@@ -264,7 +265,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
 
 <header class="topnav">
   <div class="container topnav-in">
-    <a class="logo" href="./"><img src="brand/app-icon.png?v=489670f-1795852221" alt="" width="30" height="30"><span>MyFPL</span></a>
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=31c00c7-1795852301" alt="" width="30" height="30"><span>MyFPL</span></a>
     <nav class="tabs" aria-label="Trang">
       <a href="./" aria-current="page">Màn hình</a>
       <a href="design.html">Thiết kế</a>
@@ -272,14 +273,14 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
       <a href="store.html">Store</a>
     </nav>
     <span class="spacer"></span>
-    <img class="org" src="brand/logo.png?v=489670f-1795852221" alt="FPT Education · FPT Polytechnic" width="77" height="26">
+    <img class="org" src="brand/logo.png?v=31c00c7-1795852301" alt="FPT Education · FPT Polytechnic" width="77" height="26">
   </div>
 </header>
 
 <section class="hero">
   <div class="container hero-in">
     <div class="hero-copy">
-      <div class="hero-app"><img src="brand/app-icon.png?v=489670f-1795852221" alt="" width="56" height="56"><span><b>MyFPL</b>Ứng dụng dành cho sinh viên FPT Polytechnic</span></div>
+      <div class="hero-app"><img src="brand/app-icon.png?v=31c00c7-1795852301" alt="" width="56" height="56"><span><b>MyFPL</b>Ứng dụng dành cho sinh viên FPT Polytechnic</span></div>
       <h1>Mọi việc học tập, <em>gói gọn trong một ứng dụng.</em></h1>
       <p>Lịch học, bảng điểm, học phí, bảng tin và hỗ trợ sinh viên. Trang này tổng hợp toàn bộ màn hình của ứng dụng, sắp xếp theo chức năng, kèm luồng thao tác và ghi chú.</p>
       <div class="hero-actions">
@@ -290,9 +291,9 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <div class="stage-tilt"><div class="stage-float">
-        <div class="phone p2"><img src="img/grades.jpg?v=489670f-1795852221" alt=""></div>
-        <div class="phone p3"><img src="img/finance.jpg?v=489670f-1795852221" alt=""></div>
-        <div class="phone p1"><img src="img/schedule-today.jpg?v=489670f-1795852221" alt=""></div>
+        <div class="phone p2"><img src="img/grades.jpg?v=31c00c7-1795852301" alt=""></div>
+        <div class="phone p3"><img src="img/finance.jpg?v=31c00c7-1795852301" alt=""></div>
+        <div class="phone p1"><img src="img/schedule-today.jpg?v=31c00c7-1795852301" alt=""></div>
         <div class="ui-card c1"><span class="ui-ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg></span><span><small>Tiếp theo</small><b>Bắt đầu sau 32 phút</b></span></div>
         <div class="ui-card c2"><span class="ui-time"><b>09:25</b><small>11:25</small></span><span class="ui-main"><b>Lập trình React Native</b><small>MOB306 · P.301 · Tòa T</small></span><span class="pill live">Có mặt</span></div>
         <div class="ui-card c3"><small>Điểm TB thang 10</small><b class="big">7.60<i>/10</i></b><span class="bar"><i></i></span></div>
@@ -309,14 +310,14 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
     </div>
     <div class="arrows"><button type="button" id="rail-prev" aria-label="Ảnh trước"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 4-6 6 6 6"/></svg></button><button type="button" id="rail-next" aria-label="Ảnh sau"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 4 6 6-6 6"/></svg></button></div>
   </div>
-  <div class="rail" id="rail">
-    <a href="#xem-lich"><img src="store/showcase/01-schedule-today.jpg?v=489670f-1795852221" alt="Lịch học luôn trong tầm tay" width="720" height="1560" loading="lazy"></a>
-    <a href="#xem-lich"><img src="store/showcase/02-schedule-week.jpg?v=489670f-1795852221" alt="Xem lịch theo cách của bạn" width="720" height="1560" loading="lazy"></a>
-    <a href="#hoc-tap"><img src="store/showcase/03-grades.jpg?v=489670f-1795852221" alt="Bảng điểm rõ ràng từng môn" width="720" height="1560" loading="lazy"></a>
-    <a href="#tai-chinh"><img src="store/showcase/04-finance.jpg?v=489670f-1795852221" alt="Học phí dễ theo dõi" width="720" height="1560" loading="lazy"></a>
-    <a href="#bang-tin"><img src="store/showcase/05-news.jpg?v=489670f-1795852221" alt="Tin tức từ nhà trường" width="720" height="1560" loading="lazy"></a>
-    <a href="#ho-tro"><img src="store/showcase/06-support.jpg?v=489670f-1795852221" alt="Hỗ trợ khi bạn cần" width="720" height="1560" loading="lazy"></a>
-  </div>
+  <div class="container"><div class="rail" id="rail">
+    <a href="#xem-lich"><img src="store/showcase/01-schedule-today.jpg?v=31c00c7-1795852301" alt="Lịch học luôn trong tầm tay" width="720" height="1560" loading="lazy"></a>
+    <a href="#xem-lich"><img src="store/showcase/02-schedule-week.jpg?v=31c00c7-1795852301" alt="Xem lịch theo cách của bạn" width="720" height="1560" loading="lazy"></a>
+    <a href="#hoc-tap"><img src="store/showcase/03-grades.jpg?v=31c00c7-1795852301" alt="Bảng điểm rõ ràng từng môn" width="720" height="1560" loading="lazy"></a>
+    <a href="#tai-chinh"><img src="store/showcase/04-finance.jpg?v=31c00c7-1795852301" alt="Học phí dễ theo dõi" width="720" height="1560" loading="lazy"></a>
+    <a href="#bang-tin"><img src="store/showcase/05-news.jpg?v=31c00c7-1795852301" alt="Tin tức từ nhà trường" width="720" height="1560" loading="lazy"></a>
+    <a href="#ho-tro"><img src="store/showcase/06-support.jpg?v=31c00c7-1795852301" alt="Hỗ trợ khi bạn cần" width="720" height="1560" loading="lazy"></a>
+  </div></div>
 </section>
 
 <section class="features container" id="chuc-nang" aria-labelledby="features-title">
@@ -384,7 +385,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
   </div>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js?v=489670f-1795852221"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js?v=31c00c7-1795852301"></script>
 <script>
 const KIND = { main: 'Màn chính', action: 'Thao tác', loading: 'Đang tải', empty: 'Không có dữ liệu', error: 'Lỗi', dev: 'Sắp ra mắt' };
 const STATUS = { live: 'Đã hoạt động', part: 'Hoạt động một phần', off: 'Chưa phát hành' };
@@ -601,7 +602,7 @@ const fnText = (m) => (m.fn ? `Chức năng số ${m.fn}` : '');
 
 function render() {
   $('#fgrid').innerHTML = MODULES.map((m) => `<a class="fcard" href="#${m.key}">
-    <div class="fthumb"><img src="img/${m.cover}.jpg?v=489670f-1795852221" alt="" loading="lazy"></div>
+    <div class="fthumb"><img src="img/${m.cover}.jpg?v=31c00c7-1795852301" alt="" loading="lazy"></div>
     <div class="fbody">
       <div class="row"><h3>${esc(m.name)}</h3><span class="pill ${m.status}">${STATUS[m.status]}</span></div>
       <p>${esc(m.desc)}</p>
@@ -619,7 +620,7 @@ function render() {
       ${m.flow ? `<div class="flow"><div class="flow-label">Luồng thao tác</div><div class="flow-body"><div class="flow-src">${esc(m.flow)}</div></div></div>` : ''}
     </div>
     <div class="frames">${m.list.map((s) => `<figure class="frame" data-i="${s.index}" id="${s.code}">
-      <button type="button" class="frame-open" data-i="${s.index}" aria-label="Xem lớn ${s.code}: ${esc(s.title)}"><img src="img/${s.id}.jpg?v=489670f-1795852221" alt="${esc(s.title)}" loading="lazy" decoding="async" width="540" height="1200"></button>
+      <button type="button" class="frame-open" data-i="${s.index}" aria-label="Xem lớn ${s.code}: ${esc(s.title)}"><img src="img/${s.id}.jpg?v=31c00c7-1795852301" alt="${esc(s.title)}" loading="lazy" decoding="async" width="540" height="1200"></button>
       <figcaption><div class="t"><b>${esc(s.title)}</b><span class="mono">${s.code}</span></div>${s.kind === 'main' ? '' : `<span class="pill ${s.kind}">${KIND[s.kind]}</span>`}</figcaption>
     </figure>`).join('')}</div>
   </section>`).join('');
@@ -653,7 +654,7 @@ function open(i, writeHash = true) {
   if (viewer.open && $('#v-img').animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $('#v-img').animate([{ opacity: 0.3, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
   }
-  $('#v-img').src = `img/${cur.id}.jpg?v=489670f-1795852221`;
+  $('#v-img').src = `img/${cur.id}.jpg?v=31c00c7-1795852301`;
   $('#v-img').alt = cur.title;
   $('#v-mod').textContent = cur.mod.name;
   $('#v-code').textContent = cur.code;
@@ -662,7 +663,7 @@ function open(i, writeHash = true) {
   $('#v-note').textContent = cur.note || '';
   $('#v-note').hidden = !cur.note;
   $('#v-count').textContent = `${list.indexOf(cur) + 1}/${list.length} trong ${cur.mod.name}`;
-  $('#v-thumbs').innerHTML = list.map((s) => `<button data-i="${s.index}" aria-label="${s.code}" aria-current="${s === cur}"><img src="img/${s.id}.jpg?v=489670f-1795852221" alt=""></button>`).join('');
+  $('#v-thumbs').innerHTML = list.map((s) => `<button data-i="${s.index}" aria-label="${s.code}" aria-current="${s === cur}"><img src="img/${s.id}.jpg?v=31c00c7-1795852301" alt=""></button>`).join('');
   $('#v-thumbs [aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#v-copy').textContent = 'Sao chép đường dẫn';
   if (!viewer.open) { viewer.showModal(); document.documentElement.style.overflow = 'hidden'; }
@@ -791,4 +792,4 @@ if (window.mermaid) {
   }, { passive: true });
 })();
 </script>
-<script src="site.js?v=489670f-1795852221"></script>
+<script src="site.js?v=31c00c7-1795852301"></script>
