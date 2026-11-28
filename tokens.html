@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Design token MyFPL</title>
-<link rel="icon" href="brand/app-icon.png?v=31c00c7-1795852301">
+<link rel="icon" href="brand/app-icon.png?v=ec243ae-1795852699">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="site.css?v=31c00c7-1795852301">
+<link rel="stylesheet" href="site.css?v=ec243ae-1795852699">
 <style>
 /* Layout: tài liệu token — mục lục chip dính ở trên, mỗi nhóm token là một khối: tiêu đề + mô tả + mẫu trực quan. */
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -111,6 +111,22 @@
 .tabbar span.on { color: var(--primary); font-weight: 600; }
 .tabbar svg { width: 20px; height: 20px; }
 
+/* Tương phản */
+.contrast { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+.contrast-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px 130px; gap: 12px 20px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--divider); }
+.contrast-row:first-child { border-top: 0; }
+.c-sample { height: 44px; border-radius: var(--r-sm); display: grid; place-items: center; font-weight: 600; font-size: 15px; box-shadow: inset 0 0 0 1px rgba(17,24,39,.06); }
+.c-name b { display: block; font-size: 14px; }
+.c-name span { font-size: 12.5px; color: var(--text-3); line-height: 18px; display: block; }
+.c-name em { font-style: normal; display: block; margin-top: 4px; font-size: 12.5px; color: var(--primary-text); }
+.c-ratio { font-family: var(--mono); font-size: 15px; font-weight: 600; text-align: right; }
+.c-badge { justify-self: end; }
+.a11y-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.meta-chip { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 16px 18px; display: grid; gap: 2px; }
+.meta-chip b { font-size: 18px; }
+.meta-chip span { font-size: 13.5px; color: var(--text-2); line-height: 20px; }
+@media (max-width: 720px) { .contrast-row { grid-template-columns: 96px minmax(0, 1fr) auto; padding: 12px 14px; } .c-badge { grid-column: 3; } .c-ratio { grid-column: 3; grid-row: 1; } .c-badge { grid-row: 2; } .c-name { grid-row: 1 / span 2; grid-column: 2; } .c-sample { grid-row: 1 / span 2; font-size: 13px; } .a11y-facts { grid-template-columns: minmax(0, 1fr); } }
+
 @media (max-width: 860px) {
   .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 18px; }
   .type-spec { text-align: left; }
@@ -146,7 +162,7 @@
 
 <header class="topnav">
   <div class="container topnav-in">
-    <a class="logo" href="./"><img src="brand/app-icon.png?v=31c00c7-1795852301" alt="" width="30" height="30"><span>MyFPL</span></a>
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=ec243ae-1795852699" alt="" width="30" height="30"><span>MyFPL</span></a>
     <nav class="tabs" aria-label="Trang">
       <a href="./">Màn hình</a>
       <a href="design.html">Thiết kế</a>
@@ -154,7 +170,7 @@
       <a href="store.html">Store</a>
     </nav>
     <span class="spacer"></span>
-    <img class="org" src="brand/logo.png?v=31c00c7-1795852301" alt="FPT Education · FPT Polytechnic" width="77" height="26">
+    <img class="org" src="brand/logo.png?v=ec243ae-1795852699" alt="FPT Education · FPT Polytechnic" width="77" height="26">
   </div>
 </header>
 
@@ -172,6 +188,7 @@
     <a href="#bo-goc" data-key="bo-goc">Bo góc</a>
     <a href="#do-bong" data-key="do-bong">Đổ bóng</a>
     <a href="#chuyen-dong" data-key="chuyen-dong">Chuyển động</a>
+    <a href="#tiep-can" data-key="tiep-can">Tiếp cận</a>
     <a href="#thanh-phan" data-key="thanh-phan">Thành phần</a>
   </div>
 </nav>
@@ -232,6 +249,19 @@
         <h3>Đường cong</h3>
         <div class="curves" id="curves"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="tiep-can" aria-labelledby="h-tc">
+    <div class="block-head">
+      <h2 id="h-tc">Khả năng tiếp cận</h2>
+      <p>Độ tương phản giữa chữ và nền của từng cặp màu đang dùng, tính theo công thức WCAG 2.1. Chuẩn AA yêu cầu tối thiểu 4,5:1 với chữ thường và 3:1 với chữ lớn; AAA yêu cầu 7:1. Các cặp chưa đạt được ghi rõ kèm hướng điều chỉnh.</p>
+    </div>
+    <div class="contrast" id="contrast"></div>
+    <div class="a11y-facts">
+      <div class="meta-chip"><b>44 pt</b><span>Vùng chạm tối thiểu</span></div>
+      <div class="meta-chip"><b>Cố định</b><span>Cỡ chữ không đổi theo cài đặt máy, bố cục không vỡ</span></div>
+      <div class="meta-chip"><b>Có nhãn</b><span>Các nút biểu tượng như Quay lại, Đóng, Thông báo, Tìm kiếm có mô tả cho trình đọc màn hình</span></div>
     </div>
   </section>
 
@@ -396,6 +426,38 @@ $('#curves').innerHTML = CURVES.map(([n, [x1, y1, x2, y2], use]) => {
   </svg><div><b>${n}</b><br><span class="mono">${[x1, y1, x2, y2].join(', ')}</span></div></div>`;
 }).join('');
 
+// Độ tương phản WCAG 2.1, tính từ mã màu token
+const CPAIRS = [
+  ["Chữ chính", "textPrimary trên surface", "#111827", "#FFFFFF"],
+  ["Chữ phụ", "textSecondary trên surface", "#4B5563", "#FFFFFF"],
+  ["Chú thích", "textTertiary trên surface", "#6B7280", "#FFFFFF"],
+  ["Chữ cam", "primaryText trên surface", "#B4430E", "#FFFFFF"],
+  ["Đầu bảng điểm", "Chữ trắng trên gradesTableHeaderBg", "#FFFFFF", "#293681"],
+  ["Nhãn Vắng", "dangerText trên dangerSoft", "#B91C1C", ["#DC2626", .11]],
+  ["Nhãn Có mặt", "successText trên successSoft", "#15803D", ["#16A34A", .12], "#166534"],
+  ["Nhãn Chưa thanh toán", "warningText trên warningSoft", "#B45309", ["#D97706", .13], "#92400E"],
+  ["Nút chính", "Chữ trắng trên primary", "#FFFFFF", "#F97316", null, "#C2410C"],
+  ["Gợi ý trong ô nhập", "textDisabled trên surface", "#9CA3AF", "#FFFFFF", "#6B7280"],
+];
+const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const toHex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+const bgOf = (b) => (Array.isArray(b) ? toHex(hx(b[0]).map((v) => Math.round(v * b[1] + 255 * (1 - b[1])))) : b);
+const lum = (c) => { const [r, g, b] = hx(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const grade = (r) => (r >= 7 ? ["live", "Đạt AAA"] : r >= 4.5 ? ["live", "Đạt AA"] : r >= 3 ? ["part", "Chỉ đạt với chữ lớn"] : ["error", "Chưa đạt"]);
+const fmt = (r) => r.toFixed(2).replace(".", ",") + ":1";
+$("#contrast").innerHTML = CPAIRS.map(([name, use, fg, bgRaw, fixFg, fixBg]) => {
+  const bg = bgOf(bgRaw);
+  const r = ratio(fg, bg);
+  const [cls, label] = grade(r);
+  let fix = "";
+  if (r < 4.5 && (fixFg || fixBg)) {
+    const nf = fixFg || fg, nb = fixBg || bg;
+    fix = "<em>Hướng điều chỉnh: " + (fixFg ? "đổi màu chữ sang " + fixFg : "đổi màu nền sang " + fixBg) + " → " + fmt(ratio(nf, nb)) + "</em>";
+  }
+  return `<div class="contrast-row"><span class="c-sample" style="color:${fg};background:${bg}">Aa Học phí</span><span class="c-name"><b>${name}</b><span>${use}</span>${fix}</span><span class="c-ratio">${fmt(r)}</span><span class="pill ${cls} c-badge">${label}</span></div>`;
+}).join("");
+
 function playDurations() {
   const p = $('#durations-panel');
   p.classList.remove('play');
@@ -430,6 +492,6 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '-30% 0px -60% 0px' });
 document.querySelectorAll('.block').forEach((s) => io.observe(s));
 </script>
-<script src="site.js?v=31c00c7-1795852301"></script>
+<script src="site.js?v=ec243ae-1795852699"></script>
 </body>
 </html>
