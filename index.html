@@ -38,8 +38,31 @@
 .phone { position: absolute; z-index: 1; width: 220px; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(124, 45, 18, .55), 0 0 0 1px rgba(255, 255, 255, .5); }
 .phone img { display: block; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; }
 .phone.p1 { left: 50%; top: 0; translate: -50% 0; width: 250px; z-index: 2; }
-.phone.p2 { left: 4%; top: 70px; rotate: -6deg; }
-.phone.p3 { right: 4%; top: 70px; rotate: 6deg; }
+.phone.p2 { left: 4%; top: 70px; rotate: -6deg; transform: translateX(calc(var(--spread, 0) * -28px)) rotate(calc(var(--spread, 0) * -3deg)); }
+.phone.p3 { right: 4%; top: 70px; rotate: 6deg; transform: translateX(calc(var(--spread, 0) * 28px)) rotate(calc(var(--spread, 0) * 3deg)); }
+
+/* Chuyển động phần mở đầu */
+.stage { perspective: 1400px; }
+.stage-tilt { position: absolute; inset: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .64s var(--ease-out); transform-style: preserve-3d; }
+.stage-float { position: absolute; inset: 0; animation: float 6s ease-in-out 1.4s infinite; }
+.stage-tilt::before, .stage-tilt::after { content: ""; position: absolute; inset: 40px 0 20px; border-radius: 40px; }
+.stage-tilt::before { background: radial-gradient(120% 90% at 30% 10%, rgba(255, 255, 255, .35), transparent 60%), linear-gradient(145deg, #FB923C 0%, #F97316 45%, #EA580C 100%); animation: fade .64s var(--ease-out) backwards; }
+.stage-tilt::after { background-image: radial-gradient(rgba(255, 255, 255, .22) 1.2px, transparent 1.3px); background-size: 18px 18px; mask-image: linear-gradient(180deg, #000, transparent 75%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); }
+.stage::before, .stage::after { display: none; }
+.phone { animation: pop-in .9s var(--ease-emph) backwards; transition: transform .4s var(--ease-out); }
+.phone.p1 { animation-delay: .25s; }
+.phone.p2 { animation-delay: .45s; }
+.phone.p3 { animation-delay: .6s; }
+.hero-copy > * { animation: rise .64s var(--ease-out) backwards; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; }
+.hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero-copy > :nth-child(4) { animation-delay: .24s; }
+.hero-copy > :nth-child(5) { animation-delay: .32s; }
+.hero h1 em { background: linear-gradient(100deg, #EA580C 0%, #F97316 35%, #FDBA74 50%, #F97316 65%, #EA580C 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear 1.2s infinite; }
+dialog.viewer[open]::backdrop { animation: fade .24s var(--ease-out); }
+dialog.viewer[open] .v-stage img { animation: zoom-in .32s var(--ease-out); }
+dialog.viewer[open] .v-info { animation: sheet-in .32s var(--ease-out) .05s backwards; }
+@media (prefers-reduced-motion: reduce) { .stage-float, .phone, .hero-copy > *, .hero h1 em { animation: none; } .hero h1 em { color: var(--primary); background: none; } }
 
 /* ── Lưới chức năng ── */
 .features { padding-block: 24px 8px; }
@@ -168,7 +191,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
   .phone { width: 136px; border-radius: 20px; }
   .phone.p1 { width: 166px; }
   .phone.p2 { left: 0; top: 64px; } .phone.p3 { right: 0; top: 64px; }
-  .stage::before, .stage::after { inset: 36px 0 12px; border-radius: 28px; }
+  .stage-tilt::before, .stage-tilt::after { inset: 36px 0 12px; border-radius: 28px; }
   .features-head { margin-bottom: 20px; }
   .fgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .fcard { grid-template-rows: none; grid-template-columns: 92px minmax(0, 1fr); }
@@ -199,6 +222,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
     <nav class="tabs" aria-label="Trang">
       <a href="./" aria-current="page">Màn hình</a>
       <a href="tokens.html">Design token</a>
+      <a href="store.html">Store</a>
     </nav>
     <span class="spacer"></span>
     <img class="org" src="brand/logo.png" alt="FPT Education · FPT Polytechnic" width="77" height="26">
@@ -217,10 +241,12 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
       </div>
       <span class="hero-note">Ảnh chụp dùng dữ liệu minh họa, không chứa thông tin sinh viên thật.</span>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="phone p2"><img src="img/schedule-today.jpg" alt=""></div>
-      <div class="phone p3"><img src="img/grades.jpg" alt=""></div>
-      <div class="phone p1"><img src="img/home.jpg" alt=""></div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage-tilt"><div class="stage-float">
+        <div class="phone p2"><img src="img/schedule-today.jpg" alt=""></div>
+        <div class="phone p3"><img src="img/grades.jpg" alt=""></div>
+        <div class="phone p1"><img src="img/home.jpg" alt=""></div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -556,6 +582,9 @@ let cur = null;
 function open(i, writeHash = true) {
   cur = SHOTS[i];
   const list = cur.mod.list;
+  if (viewer.open && $('#v-img').animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('#v-img').animate([{ opacity: 0.3, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  }
   $('#v-img').src = `img/${cur.id}.jpg`;
   $('#v-img').alt = cur.title;
   $('#v-mod').textContent = cur.mod.name;
@@ -660,4 +689,30 @@ if (window.mermaid) {
   });
   document.fonts.ready.then(() => window.mermaid.run({ nodes: $$('.flow-src') })).catch(() => {});
 }
+
+/* Phần mở đầu: nghiêng theo con trỏ (máy tính), tách hai màn hình bên khi cuộn */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = $('#stage');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $('.hero').addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      stage.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+      stage.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+    });
+    $('.hero').addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
+  }
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      stage.style.setProperty('--spread', Math.min(1, scrollY / 500).toFixed(3));
+      ticking = false;
+    });
+  }, { passive: true });
+})();
 </script>
+<script src="site.js"></script>
