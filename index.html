@@ -11,7 +11,8 @@
 /* Layout: theo design system của app MyFPL (src/theme): nền xám lạnh, thẻ trắng bo 18, cam #F97316, pill trạng thái nền nhạt,
    header pastel như các tab trong app. Chỉ giao diện sáng — app cũng chỉ có giao diện sáng. */
 :root {
-  --bg: #F6F7F9;
+  --bg: #ECEEF2;
+  --chrome: #F6F7F9;
   --surface: #FFFFFF;
   --surface-muted: #F2F4F7;
   --track: rgba(17, 24, 39, 0.06);
@@ -40,7 +41,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--chrome); }
 button { font: inherit; color: inherit; }
 a { color: var(--primary-text); }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -76,8 +77,10 @@ a { color: var(--primary-text); }
   position: sticky; top: env(safe-area-inset-top, 0px); height: calc(100vh - env(safe-area-inset-top, 0px));
   display: flex; flex-direction: column; gap: 14px;
   padding-block: 22px 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px;
-  background: var(--surface); border-right: 1px solid var(--divider);
+  background: var(--chrome); border-right: 1px solid var(--border);
 }
+.side .search input { background: var(--surface); border-color: var(--border); }
+.side .nav a:hover { background: var(--surface); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 0 4px 6px; }
 .brand-icon { width: 36px; height: 36px; border-radius: var(--r-sm); flex: none; }
 .hero-logo { display: block; height: 44px; width: auto; margin-bottom: 8px; }
@@ -97,7 +100,7 @@ a { color: var(--primary-text); }
 .topbar { display: none; }
 
 /* Header pastel như đầu các tab trong app */
-.hero { background: linear-gradient(120deg, rgba(251, 187, 141, .55) 0%, rgba(205, 224, 205, .5) 55%, rgba(200, 216, 231, .6) 100%); border-bottom: 1px solid var(--divider); }
+.hero { background: linear-gradient(120deg, rgba(251, 187, 141, .30) 0%, rgba(205, 224, 205, .26) 55%, rgba(200, 216, 231, .34) 100%), var(--bg); border-bottom: 1px solid var(--border); }
 .hero-in { max-width: 1200px; margin: 0 auto; padding-block: 36px 32px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); display: grid; gap: 8px; }
 .hero h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.4px; text-wrap: balance; }
 .hero p { margin: 0; color: var(--text-2); max-width: 64ch; }
@@ -202,7 +205,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(6px); 
   .side { display: none; }
   .topbar {
     display: grid; gap: 10px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-    background: var(--surface); border-bottom: 1px solid var(--divider);
+    background: var(--chrome); border-bottom: 1px solid var(--border);
     padding-block: 10px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .topbar .seg { grid-template-columns: repeat(3, auto); }
