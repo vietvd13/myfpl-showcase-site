@@ -1,7 +1,7 @@
 // Hiệu ứng dùng chung: hiện dần khi cuộn tới. Phần tử đang trong màn hình lúc tải trang giữ nguyên (không ẩn).
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const SEL = '.clip, .contrast-row, .goal, .pr, .walk, .state, .lv, .fix, .uat-big, .end, .fcard, .frame, .mhead-copy, .flow, .section-title, .section-lede, .legend, .sw, .type-row, .scale-row, .tile, .shadow-card, .panel, .comp, .gallery a, .asset, .field, .meta-item, .check, .block-head, .store-head';
+  const SEL = '.lib-item, .bt-shots figure, .bt-col, .bt-plan li, .clip, .contrast-row, .goal, .pr, .walk, .state, .lv, .fix, .uat-big, .end, .fcard, .frame, .mhead-copy, .flow, .section-title, .section-lede, .legend, .sw, .type-row, .scale-row, .tile, .shadow-card, .panel, .comp, .gallery a, .asset, .field, .meta-item, .check, .block-head, .store-head';
   const io = new IntersectionObserver((entries) => {
     let k = 0;
     entries.forEach((en) => {
