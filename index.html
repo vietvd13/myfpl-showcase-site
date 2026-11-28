@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MyFPL toàn cảnh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cột mục lục cố định bên trái (desktop) + nội dung theo module; mỗi module = ghi chú + sơ đồ luồng + lưới khung điện thoại. */
+:root {
+  --bg: #f7f4f1;
+  --surface: #ffffff;
+  --ink: #1f1a17;
+  --muted: #6d625b;
+  --line: #e6ddd5;
+  --accent: #f26f21;
+  --accent-ink: #b7480b;
+  --accent-soft: #fde9dc;
+  --ok: #1f8a4c;      --ok-soft: #dff3e7;
+  --warn: #9a6a00;    --warn-soft: #fbf0d0;
+  --off: #5b5f73;     --off-soft: #e7e8ef;
+  --bad: #b3261e;     --bad-soft: #fbe2df;
+  --phone: #1a1614;
+  --font-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171311; --surface: #221c19; --ink: #f3ece6; --muted: #b3a69c; --line: #3a302b;
+    --accent: #ff8a45; --accent-ink: #ffb084; --accent-soft: #3d2416;
+    --ok: #5fd08f; --ok-soft: #173326; --warn: #f0c454; --warn-soft: #3a2f12;
+    --off: #b9bdd0; --off-soft: #2c2e3a; --bad: #ff8a80; --bad-soft: #3e1d1a; --phone: #000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171311; --surface: #221c19; --ink: #f3ece6; --muted: #b3a69c; --line: #3a302b;
+  --accent: #ff8a45; --accent-ink: #ffb084; --accent-soft: #3d2416;
+  --ok: #5fd08f; --ok-soft: #173326; --warn: #f0c454; --warn-soft: #3a2f12;
+  --off: #b9bdd0; --off-soft: #2c2e3a; --bad: #ff8a80; --bad-soft: #3e1d1a; --phone: #000;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1440px; margin: 0 auto; }
+nav.toc {
+  position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; height: 100vh; overflow-y: auto;
+  padding-block: 28px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: .02em; }
+.brand b { font-family: var(--font-display); font-size: 16px; display: block; line-height: 1.2; }
+.brand span { font-size: 12px; color: var(--muted); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; }
+nav.toc a:hover { background: var(--accent-soft); }
+nav.toc a.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+nav.toc a small { color: var(--muted); font-family: var(--font-mono); font-size: 11px; padding-top: 2px; }
+
+main { min-width: 0; padding-block: 36px 80px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+.intro { max-width: 860px; display: grid; gap: 14px; margin-bottom: 40px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: var(--accent-ink); }
+h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+.lede { font-size: 17px; color: var(--muted); max-width: 65ch; margin: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.notice { background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 14px; max-width: 760px; }
+.notice strong { color: var(--accent-ink); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; color: var(--muted); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.st-live { color: var(--ok); background: var(--ok-soft); }
+.st-part { color: var(--warn); background: var(--warn-soft); }
+.st-off  { color: var(--off); background: var(--off-soft); }
+.k-main { color: var(--accent-ink); background: var(--accent-soft); }
+.k-action { color: var(--off); background: var(--off-soft); }
+.k-loading { color: var(--warn); background: var(--warn-soft); }
+.k-empty { color: var(--muted); background: var(--line); }
+.k-error { color: var(--bad); background: var(--bad-soft); }
+.k-dev { color: var(--off); background: var(--off-soft); }
+
+.toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.toolbar span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.filter { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+section.module { padding-top: 40px; scroll-margin-top: 60px; }
+.mod-head { display: grid; gap: 8px; max-width: 900px; }
+.mod-head h2 { font-family: var(--font-display); font-size: 26px; margin: 0; letter-spacing: -.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ids { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+.mod-head p { margin: 0; max-width: 72ch; }
+.mod-notes { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 4px; max-width: 72ch; }
+.flow { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; overflow-x: auto; max-width: 100%; }
+.flow-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 6px; }
+pre.mermaid { margin: 0; background: transparent; text-align: center; }
+
+.grid { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 26px 20px; }
+figure.shot { margin: 0; display: grid; gap: 10px; align-content: start; }
+figure.shot button { all: unset; cursor: zoom-in; display: block; border-radius: 26px; padding: 6px; background: var(--phone); box-shadow: 0 1px 0 var(--line), 0 10px 24px -14px rgba(0,0,0,.45); transition: transform .15s ease; }
+figure.shot button:hover { transform: translateY(-2px); }
+figure.shot button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+figure.shot img { display: block; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; border-radius: 20px; background: var(--line); }
+figcaption { display: grid; gap: 4px; min-width: 0; }
+figcaption b { font-size: 14px; line-height: 1.35; }
+figcaption small { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+figcaption .chip { justify-self: start; }
+
+dialog { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+dialog::backdrop { background: rgba(10, 8, 7, .82); }
+.lb { height: 100%; display: grid; grid-template-columns: auto minmax(0, 420px); justify-content: center; align-items: center; gap: 28px; padding: 24px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.lb img { height: min(86vh, 900px); width: auto; max-width: 100%; border-radius: 28px; border: 6px solid #000; background: #000; }
+.lb-info { color: #f3ece6; display: grid; gap: 12px; align-content: center; }
+.lb-info h3 { font-family: var(--font-display); font-size: 24px; margin: 0; line-height: 1.25; }
+.lb-info p { margin: 0; color: #d6cbc3; }
+.lb-mod { font-size: 13px; color: #ffb084; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.lb-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.lb-nav button { font: inherit; font-size: 14px; background: #2d2622; color: #f3ece6; border: 1px solid #4a3f39; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.lb-nav button:hover { background: #3a312c; }
+.lb-count { font-family: var(--font-mono); font-size: 12px; color: #a3968d; }
+
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); max-width: 860px; display: grid; gap: 6px; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 14px; }
+  .lb { grid-template-columns: minmax(0, 1fr); align-content: start; overflow-y: auto; justify-items: center; }
+  .lb img { height: auto; width: min(100%, 360px); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <nav class="toc" aria-label="Mục lục">
+    <div class="brand"><div class="brand-mark">FPL</div><div><b>MyFPL</b><span>Bản đồ màn hình</span></div></div>
+    <ol id="toc"></ol>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <div class="eyebrow">FPT Polytechnic · Ứng dụng sinh viên</div>
+      <h1>Toàn cảnh ứng dụng MyFPL mới</h1>
+      <p class="lede">Ảnh chụp toàn bộ màn hình và trạng thái của app MyFPL mới, xếp theo chức năng, kèm sơ đồ di chuyển giữa các màn và ghi chú. Bấm vào ảnh để xem lớn và lật qua từng màn.</p>
+      <div class="facts">
+        <span>Phiên bản: <b>2.5.12</b></span>
+        <span>Nền tảng chụp: <b>Android</b> (màn 1080×2400)</span>
+        <span>Ngày chụp: <b>28/11/2026</b></span>
+        <span>Số ảnh: <b id="count">—</b></span>
+      </div>
+      <div class="notice"><strong>Dữ liệu trong ảnh là dữ liệu mẫu.</strong> Sinh viên «Nguyễn Văn An», điểm, lịch học, học phí… đều là số liệu giả do nhóm phát triển tạo ra để chụp. Không có thông tin sinh viên thật.</div>
+      <div class="legend">
+        <span>Tình trạng chức năng:</span>
+        <span class="chip st-live">Đã chạy dữ liệu thật</span>
+        <span class="chip st-part">Chạy thật một phần</span>
+        <span class="chip st-off">Đang phát triển / tạm ẩn</span>
+      </div>
+      <div class="flow">
+        <div class="flow-label">Sơ đồ tổng thể</div>
+        <pre class="mermaid">
+flowchart LR
+  L["Đăng nhập"] --> P["Thông báo quan trọng (popup)"]
+  P --> H["Trang chủ"]
+  L --> H
+  H --> T1["Xem lịch"]
+  H --> T2["Học tập"]
+  H --> T3["Bảng tin"]
+  H --> T4["Cá nhân"]
+  H --> N["Thông báo"]
+  H --> F["Tài khoản thanh toán"]
+  H --> S["Trung tâm hỗ trợ"]
+  H --> A["Điểm danh"]
+  H --> R["Điểm rèn luyện"]
+  H --> D["Dịch vụ trực tuyến"]
+  H --> Q["Quét QR / Sự kiện"]
+  T4 -->|Đăng xuất| L
+        </pre>
+      </div>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Lọc ảnh">
+      <span>Hiển thị:</span>
+      <button class="filter" data-f="all" aria-pressed="true">Tất cả</button>
+      <button class="filter" data-f="main" aria-pressed="false">Chỉ màn chính</button>
+      <button class="filter" data-f="states" aria-pressed="false">Trạng thái đang tải / rỗng / lỗi</button>
+    </div>
+
+    <div id="modules"></div>
+
+    <footer>
+      <span>Cách chụp: chạy bản app thật trên máy ảo Android, trỏ vào máy chủ dữ liệu mẫu nên tái hiện được cả trạng thái rỗng, lỗi, đang tải. Chụp lại được bất cứ lúc nào khi giao diện thay đổi.</span>
+      <span>Tên nhãn trạng thái dưới mỗi ảnh: <span class="chip k-main">Màn chính</span> <span class="chip k-action">Thao tác</span> <span class="chip k-loading">Đang tải</span> <span class="chip k-empty">Không có dữ liệu</span> <span class="chip k-error">Lỗi</span></span>
+    </footer>
+  </main>
+</div>
+
+<dialog id="lb" aria-label="Xem ảnh lớn">
+  <div class="lb">
+    <img id="lb-img" alt="">
+    <div class="lb-info">
+      <div class="lb-mod" id="lb-mod"></div>
+      <h3 id="lb-title"></h3>
+      <span id="lb-kind"></span>
+      <p id="lb-note"></p>
+      <div class="lb-nav">
+        <button id="lb-prev">← Trước</button>
+        <button id="lb-next">Sau →</button>
+        <button id="lb-close">Đóng (Esc)</button>
+      </div>
+      <span class="lb-count" id="lb-count"></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const KIND = {
+  main: ['Màn chính', 'k-main'], action: ['Thao tác', 'k-action'], loading: ['Đang tải', 'k-loading'],
+  empty: ['Không có dữ liệu', 'k-empty'], error: ['Lỗi', 'k-error'], dev: ['Đang phát triển', 'k-dev'],
+};
+const STATUS = { live: ['Đã chạy dữ liệu thật', 'st-live'], part: ['Chạy thật một phần', 'st-part'], off: ['Đang phát triển / tạm ẩn', 'st-off'] };
+
+const MODULES = [
+  {
+    key: 'dang-nhap', name: 'Đăng nhập', ids: 'Chức năng 1–3', status: 'part',
+    desc: 'Màn đầu tiên khi mở app. Người dùng chọn vai trò Sinh viên hoặc Phụ huynh. Sinh viên đăng nhập bằng tài khoản FE ID (mở trang FE ID trong trình duyệt rồi tự quay lại app).',
+    notes: ['Sinh viên đăng nhập FE ID: đã chạy thật.', 'Đăng nhập Phụ huynh (SĐT + mật khẩu) và Email FPT: giao diện đã có, đang chờ máy chủ nên báo «Sắp ra mắt».', 'Màn chọn hồ sơ con (phụ huynh có nhiều con) chưa chụp được vì cần đăng nhập phụ huynh.'],
+    flow: `flowchart LR
+  A["Chọn vai trò"] -->|Sinh viên| B["Đăng nhập sinh viên"]
+  A -->|Phụ huynh| C["Đăng nhập phụ huynh"]
+  B -->|FE ID| D["Trang FE ID"] --> E["Trang chủ"]
+  B -->|Email FPT| X["Sắp ra mắt"]
+  C -->|Đăng nhập| Y["Sắp ra mắt"]
+  A -.-> H["Hotline hỗ trợ đăng nhập"]`,
+    shots: [
+      ['login', 'Chọn vai trò', 'main', 'Lần đầu mở app: chọn Sinh viên hoặc Phụ huynh. Có liên kết xem hotline nếu gặp sự cố.'],
+      ['login-student', 'Đăng nhập sinh viên', 'main', 'Nút chính «Đăng nhập bằng FE ID». Nút «Đổi vai trò» ở góc trên để quay lại chọn vai trò.'],
+      ['login-email', 'Email FPT — sắp ra mắt', 'dev', 'Đăng nhập bằng Email FPT chưa mở, app hướng sinh viên dùng FE ID.'],
+      ['login-switch-role', 'Đổi vai trò', 'action', 'Bảng chọn lại vai trò, app nhớ vai trò đã chọn cho lần sau.'],
+      ['login-parent', 'Đăng nhập phụ huynh', 'main', 'Đăng nhập bằng số điện thoại và mật khẩu, có «Ghi nhớ đăng nhập» và «Quên mật khẩu».'],
+      ['login-parent-validate', 'Báo thiếu thông tin', 'error', 'Bấm Đăng nhập khi chưa nhập đủ: ô bị viền đỏ và báo «Trường này là bắt buộc».'],
+      ['login-hotline', 'Hotline hỗ trợ đăng nhập', 'action', 'Danh sách hotline từng cơ sở, bấm số để gọi ngay.'],
+    ],
+  },
+  {
+    key: 'popup', name: 'Thông báo quan trọng', ids: 'Chức năng 4', status: 'live',
+    desc: 'Sau khi đăng nhập, nếu nhà trường có thông báo quan trọng đang hiệu lực, app hiện danh sách dạng toàn màn. Mỗi ngày hiện một lần.',
+    notes: ['Nội dung do phòng ban soạn trên trang quản trị.', 'Sau popup, app hỏi sinh viên có muốn bật thông báo đẩy không.'],
+    flow: `flowchart LR
+  A["Đăng nhập xong"] --> B{"Có thông báo quan trọng?"}
+  B -->|Có| C["Danh sách thông báo"] --> D["Chi tiết"]
+  C -->|Để sau| E["Trang chủ"]
+  B -->|Không| E
+  E --> F["Hỏi bật thông báo đẩy"]`,
+    shots: [
+      ['popup-list', 'Danh sách thông báo quan trọng', 'main', 'Hiện số thông báo, chạm từng mục để xem. Nút «Để sau» đóng lại.'],
+      ['popup-detail', 'Chi tiết thông báo', 'main', 'Nội dung định dạng (chữ đậm, danh sách, ảnh) do phòng ban soạn.'],
+      ['push-permission-prompt', 'Xin quyền thông báo đẩy', 'action', 'Giải thích lợi ích trước khi hệ điều hành hỏi quyền: báo vắng, nhắc lịch, hạn học phí.'],
+    ],
+  },
+  {
+    key: 'trang-chu', name: 'Trang chủ', ids: 'Tab 1', status: 'live',
+    desc: 'Lời chào theo buổi, lịch học sắp tới trong ngày, lưới truy cập nhanh 8 chức năng và khối sự kiện.',
+    notes: ['Khối «Lịch học sắp tới» lấy từ lịch thật, bấm «Xem tất cả» sang tab Xem lịch.', 'Khối «Sự kiện sắp tới» hiện đang là dữ liệu mẫu, sẽ ghép khi có máy chủ sự kiện.'],
+    flow: `flowchart LR
+  H["Trang chủ"] --> A["Lịch học"] & B["Bảng điểm"] & C["Điểm rèn luyện"] & D["Điểm danh"]
+  H --> E["Học phí"] & F["Dịch vụ trực tuyến"] & G["Sự kiện"] & S["Hỗ trợ"]
+  H --> N["Chuông thông báo"]`,
+    shots: [
+      ['home', 'Trang chủ', 'main', 'Đầu trang: lời chào, chuông thông báo, buổi học tiếp theo trong ngày, lưới truy cập nhanh.'],
+      ['home-2', 'Trang chủ — phần dưới', 'main', 'Khối sự kiện sắp tới dạng thẻ trượt ngang.'],
+      ['events-in-development', 'Sự kiện — đang phát triển', 'dev', 'Bấm vào Sự kiện: app báo «Tính năng đang phát triển».'],
+    ],
+  },
+  {
+    key: 'thong-bao', name: 'Thông báo', ids: 'Chức năng 21, 22, 26', status: 'part',
+    desc: 'Hộp thư thông báo mở từ chuông ở đầu màn. Lọc Tất cả / Chưa đọc, chạm để đọc chi tiết.',
+    notes: ['Thông báo đẩy (báo vắng, nhắc lịch, học phí…) đã sẵn sàng phía app, chờ máy chủ gửi.', 'Danh sách trong hộp thư hiện là dữ liệu mẫu, chờ máy chủ có danh sách thông báo.', 'Nếu sinh viên chưa cho phép thông báo, đầu danh sách có thẻ «Bật thông báo đẩy».'],
+    flow: `flowchart LR
+  A["Chuông"] --> B["Hộp thư"] --> C["Chi tiết thông báo"]
+  P["Thông báo đẩy trên máy"] -->|Chạm| D["Mở đúng màn liên quan"]`,
+    shots: [
+      ['notifications', 'Hộp thư — tất cả', 'main', 'Thông báo quan trọng có nhãn đỏ, chấm cam là chưa đọc.'],
+      ['notifications-unread', 'Hộp thư — chưa đọc', 'action', 'Lọc chỉ các thông báo chưa đọc.'],
+      ['notifications-2', 'Hộp thư — cuộn xuống', 'main', 'Các loại: báo vắng, học phí, lịch thi, sự kiện, dịch vụ.'],
+      ['notification-detail', 'Chi tiết thông báo', 'action', 'Bảng trượt từ dưới lên với nội dung đầy đủ.'],
+    ],
+  },
+  {
+    key: 'xem-lich', name: 'Xem lịch', ids: 'Chức năng 5–6 · Tab 2', status: 'live',
+    desc: 'Lịch học và lịch thi theo ba cách xem: Hôm nay, Theo tuần, Theo khoảng thời gian. Lọc theo loại (học / thi), theo lớp, và tìm kiếm.',
+    notes: ['Mỗi buổi học có trạng thái điểm danh (Có mặt / Vắng / Sắp diễn ra).', 'Chạm vào buổi để xem phòng, giảng viên, link học trực tuyến và nội dung buổi học.', 'Theo khoảng: chọn tối đa 31 ngày.'],
+    flow: `flowchart LR
+  A["Hôm nay"] <--> B["Theo tuần"] <--> C["Theo khoảng"]
+  A & B & C --> D["Chi tiết buổi học / buổi thi"]
+  A & B & C --> E["Lọc lớp"] & F["Tìm kiếm"]
+  C --> G["Chọn khoảng ngày"]`,
+    shots: [
+      ['schedule-today', 'Hôm nay', 'main', 'Thẻ «Tiếp theo» nổi bật buổi sắp học, đếm ngược giờ bắt đầu; bên dưới là các buổi trong ngày.'],
+      ['schedule-lesson-detail', 'Chi tiết buổi học', 'action', 'Ngày, ca, giờ, phòng, giảng viên, link học online, nội dung buổi học.'],
+      ['schedule-lesson-attended', 'Buổi học đã điểm danh', 'action', 'Nhãn «Có mặt» lấy từ điểm danh thật.'],
+      ['schedule-week', 'Theo tuần', 'main', 'Thanh chọn ngày trong tuần, chấm dưới ngày cho biết có lịch.'],
+      ['schedule-range', 'Theo khoảng', 'main', 'Danh sách gom theo ngày, mặc định cả tháng.'],
+      ['schedule-range-picker', 'Chọn khoảng ngày', 'action', 'Chọn ngày bắt đầu rồi ngày kết thúc, tối đa 31 ngày.'],
+      ['schedule-range-exams', 'Lọc lịch thi', 'action', 'Chỉ hiện các buổi thi trong khoảng đã chọn.'],
+      ['schedule-exam-detail', 'Chi tiết buổi thi', 'action', 'Hình thức thi, phòng, ca và ghi chú.'],
+      ['schedule-filter', 'Lọc theo lớp', 'action', 'Chọn một lớp để chỉ xem lịch của lớp đó.'],
+      ['schedule-search', 'Tìm kiếm lịch', 'action', 'Tìm theo môn, mã môn, lớp, phòng; có lọc nhanh Tuần này / Lịch thi.'],
+      ['schedule-today-exam-empty', 'Hôm nay không có lịch thi', 'empty', 'Lọc «Lịch thi» trong ngày không có buổi thi.'],
+      ['schedule-loading', 'Đang tải', 'loading', 'Khung xương hiện trong lúc chờ dữ liệu.'],
+      ['schedule-empty', 'Không có lịch', 'empty', 'Ngày không có buổi học nào.'],
+      ['schedule-error', 'Không tải được lịch', 'error', 'Mất mạng hoặc máy chủ lỗi; có nút «Thử lại».'],
+    ],
+  },
+  {
+    key: 'hoc-tap', name: 'Học tập', ids: 'Chức năng 7–8 · Tab 3', status: 'part',
+    desc: 'Ba tab: Tổng hợp (bảng điểm theo khung chương trình, điểm trung bình, tín chỉ), Lịch sử học (từng lượt học kèm đầu điểm), VHPT (văn hoá phổ thông).',
+    notes: ['Tổng hợp và Lịch sử học: đã chạy dữ liệu thật.', 'Tab VHPT đang chờ máy chủ chốt định dạng dữ liệu.', 'Lưu ý ở đầu trang: GDTC, GDQP, thực tập tốt nghiệp không tính vào điểm trung bình.'],
+    flow: `flowchart LR
+  A["Tổng hợp"] <--> B["Lịch sử học"] <--> C["VHPT"]
+  A --> D["Chi tiết môn"]
+  A & B --> E["Chọn học kỳ"]
+  B --> F["Bảng đầu điểm của lượt học"]
+  C --> G["Chi tiết môn VHPT"]`,
+    shots: [
+      ['grades', 'Tổng hợp', 'main', 'Điểm TB hệ 10 và hệ 4, tín chỉ tích luỹ, thống kê số môn Đạt / Miễn giảm / Chưa đạt / Đang học / Chưa học.'],
+      ['grades-2', 'Danh sách môn', 'main', 'Mỗi môn có điểm, số tín chỉ, kỳ học và nhãn trạng thái màu.'],
+      ['grades-3', 'Danh sách môn — cuối', 'main', 'Các môn «Trượt điểm danh», «Đang học», «Chưa học».'],
+      ['grades-subject-detail', 'Chi tiết môn', 'action', 'Điểm hệ 10, hệ 4, điểm chữ, số tín chỉ, mã chuyển đổi.'],
+      ['grades-term-picker', 'Chọn học kỳ', 'action', 'Lọc danh sách môn theo từng kỳ.'],
+      ['grades-history', 'Lịch sử học', 'main', 'Từng lượt học theo lớp và kỳ, kể cả lượt học lại.'],
+      ['grades-history-detail', 'Lượt học đang diễn ra', 'action', 'Bảng đầu điểm với trọng số; đầu điểm chưa có hiện dấu gạch.'],
+      ['grades-history-detail-passed', 'Lượt học đã hoàn thành', 'action', 'Đủ các đầu điểm Lab, Quiz, Assignment, thi cuối môn.'],
+      ['grades-vhpt', 'Văn hoá phổ thông', 'main', 'Điểm các môn văn hoá: trung bình môn học, kiểm tra, thi.'],
+      ['grades-vhpt-detail', 'Chi tiết môn VHPT', 'action', 'Bảng điểm chi tiết vuốt ngang, có chú thích viết tắt.'],
+      ['grades-loading', 'Đang tải', 'loading', 'Báo «Đang tải bảng điểm» kèm khung xương.'],
+      ['grades-empty', 'Chưa có môn', 'empty', 'Sinh viên chưa có môn nào trong khung chương trình.'],
+      ['grades-error', 'Không tải được bảng điểm', 'error', 'Có nút «Thử lại».'],
+    ],
+  },
+  {
+    key: 'bang-tin', name: 'Bảng tin', ids: 'Chức năng 4 · Tab 4', status: 'live',
+    desc: 'Tin tức nhà trường chia 4 nhóm: Học tập, Hoạt động, Học phí, Việc làm. Bài ghim có biểu tượng huy chương.',
+    notes: ['Bài viết do phòng ban đăng trên trang quản trị.', 'Chấm cam = bài chưa đọc.'],
+    flow: `flowchart LR
+  A["Học tập"] <--> B["Hoạt động"] <--> C["Học phí"] <--> D["Việc làm"]
+  A & B & C & D --> E["Chi tiết bài viết"]`,
+    shots: [
+      ['news', 'Nhóm Học tập', 'main', 'Danh sách bài, bài ghim đứng đầu.'],
+      ['news-activity', 'Nhóm Hoạt động', 'main', ''],
+      ['news-fee', 'Nhóm Học phí', 'main', ''],
+      ['news-jobs', 'Nhóm Việc làm', 'main', ''],
+      ['news-detail', 'Chi tiết bài viết', 'action', 'Nhãn nhóm, người đăng, ngày đăng và nội dung định dạng.'],
+      ['news-loading', 'Đang tải', 'loading', ''],
+      ['news-empty', 'Chưa có tin', 'empty', 'Nhóm chưa có bài viết nào.'],
+      ['news-error', 'Không tải được bảng tin', 'error', 'Có nút «Thử lại».'],
+    ],
+  },
+  {
+    key: 'ca-nhan', name: 'Cá nhân', ids: 'Chức năng 23 · Tab 5', status: 'part',
+    desc: 'Hồ sơ sinh viên: thông tin học tập, cá nhân, địa chỉ, giấy tờ tuỳ thân; nút đăng xuất.',
+    notes: ['Số CCCD được che, bấm biểu tượng mắt để xem đầy đủ.', 'Một số trường giao diện cần nhưng máy chủ chưa trả, hiện dấu gạch.'],
+    flow: `flowchart LR
+  A["Hồ sơ"] --> B["Hiện số CCCD"]
+  A --> C["Đăng xuất"] --> D["Xác nhận"] --> E["Chọn vai trò"]`,
+    shots: [
+      ['account', 'Hồ sơ', 'main', 'Ảnh đại diện, tên, ngành, MSSV (bấm để sao chép), khoá.'],
+      ['account-2', 'Hồ sơ — phần dưới', 'main', 'Địa chỉ, giấy tờ tuỳ thân, tích hợp, nút Đăng xuất.'],
+      ['account-id-revealed', 'Hiện số CCCD', 'action', 'Sau khi bấm biểu tượng mắt.'],
+      ['account-logout-confirm', 'Xác nhận đăng xuất', 'action', ''],
+      ['account-error', 'Không tải được hồ sơ', 'error', 'Vẫn hiện tên và MSSV đã có, báo lỗi kèm nút «Thử lại».'],
+    ],
+  },
+  {
+    key: 'tai-chinh', name: 'Tài khoản thanh toán', ids: 'Chức năng 20', status: 'part',
+    desc: 'Số dư ví (học phí, ưu đãi, tạm khoá), các khoản cần nộp, khoản đã thanh toán và lịch sử giao dịch.',
+    notes: ['Ví, lịch sử giao dịch và học phí dự thu: đã chạy thật.', 'Công nợ dịch vụ trực tuyến: chưa ghép (chờ máy chủ).', 'Trả góp qua FPT Pay: chưa có liên kết từ máy chủ nên báo «Chưa có liên kết».'],
+    flow: `flowchart LR
+  A["Tài khoản thanh toán"] --> B["Công nợ"] & C["Lịch sử giao dịch"]
+  B --> D["Thanh toán khoản cần nộp"] & E["Trả góp FPT Pay"] & F["Chi tiết khoản đã nộp"]
+  C --> G["Chi tiết giao dịch"]`,
+    shots: [
+      ['finance', 'Tổng quan ví', 'main', 'Số dư khả dụng (ẩn/hiện được), chia theo ví; dải cam báo tổng còn nợ.'],
+      ['finance-2', 'Công nợ', 'main', 'Khoản cần nộp (nút Thanh toán, Trả góp) và khoản đã thanh toán.'],
+      ['finance-pay', 'Thanh toán khoản cần nộp', 'action', 'Chi tiết khoản: mã công nợ, thời gian đăng ký, phí dịch vụ, hạn nộp.'],
+      ['finance-installment', 'Trả góp FPT Pay', 'dev', 'Chưa có liên kết trả góp từ máy chủ.'],
+      ['finance-paid-detail', 'Chi tiết khoản đã nộp', 'action', ''],
+      ['finance-history', 'Lịch sử giao dịch', 'main', 'Lọc Tất cả / Nạp tiền / Trừ tiền, gom theo tháng.'],
+      ['finance-transaction-detail', 'Chi tiết giao dịch', 'action', 'Loại, thời gian, học kỳ, số dư sau giao dịch, nội dung gốc.'],
+      ['finance-empty', 'Không có khoản cần nộp', 'empty', 'Số dư 0 và chưa có giao dịch.'],
+      ['finance-error', 'Không tải được tài khoản', 'error', 'Có nút «Thử lại».'],
+    ],
+  },
+  {
+    key: 'ho-tro', name: 'Trung tâm hỗ trợ', ids: 'Chức năng 25', status: 'live',
+    desc: 'Hỏi đáp (FAQ) chia theo phòng ban phụ trách, tìm kiếm câu hỏi và gọi hotline.',
+    notes: ['Câu hỏi lấy từ dữ liệu FAQ thật của AP.', 'Cuối mỗi câu trả lời có «Bài viết này có hữu ích không?» và bài liên quan.'],
+    flow: `flowchart LR
+  A["Trung tâm hỗ trợ"] --> B["Danh mục phòng ban"] --> C["Câu trả lời"]
+  A --> D["Tìm kiếm"] --> C
+  A --> E["Gọi hotline"]`,
+    shots: [
+      ['support', 'Trung tâm hỗ trợ', 'main', '8 danh mục phòng ban và câu hỏi phổ biến.'],
+      ['support-2', 'Câu hỏi phổ biến', 'main', 'Nút «Gọi hotline» ở cuối.'],
+      ['support-category', 'Danh mục', 'action', 'Danh sách câu hỏi của một phòng ban.'],
+      ['support-article', 'Câu trả lời', 'action', 'Câu trả lời, đánh giá hữu ích, bài liên quan.'],
+      ['support-search', 'Tìm kiếm', 'action', 'Kết quả gom theo phòng ban.'],
+    ],
+  },
+  {
+    key: 'diem-danh', name: 'Điểm danh', ids: 'Truy cập nhanh', status: 'off',
+    desc: 'Tỉ lệ vắng theo từng môn trong học kỳ, mở rộng để xem từng buổi.',
+    notes: ['Đang dùng dữ liệu mẫu, chưa có máy chủ. Bản phát hành đang ẩn, lối vào báo «Tính năng đang phát triển».'],
+    flow: `flowchart LR
+  A["Điểm danh"] --> B["Chọn học kỳ"]
+  A --> C["Mở rộng môn"] --> D["Từng buổi: Có mặt / Vắng"]`,
+    shots: [
+      ['attendance', 'Điểm danh theo môn', 'main', 'Số buổi vắng / đã điểm danh và tỉ lệ, đổi màu khi vắng nhiều.'],
+      ['attendance-detail', 'Chi tiết từng buổi', 'action', ''],
+      ['attendance-term-picker', 'Chọn học kỳ', 'action', ''],
+    ],
+  },
+  {
+    key: 'ren-luyen', name: 'Điểm rèn luyện', ids: 'Truy cập nhanh', status: 'off',
+    desc: 'Điểm rèn luyện và xếp loại theo từng học kỳ.',
+    notes: ['Đang dùng dữ liệu mẫu, chưa có máy chủ. Bản phát hành đang ẩn.'],
+    flow: null,
+    shots: [['training-points', 'Điểm rèn luyện', 'main', 'Bảng trạng thái, kỳ, điểm, xếp loại.']],
+  },
+  {
+    key: 'dich-vu', name: 'Dịch vụ trực tuyến', ids: 'Chức năng 9–19 · Giai đoạn 2', status: 'off',
+    desc: 'Đăng ký dịch vụ sinh viên ngay trên app (bảo lưu, cấp bảng điểm, học lại, thôi học, xác nhận sinh viên…), theo dõi đơn và đánh giá.',
+    notes: ['Thuộc giai đoạn 2. Giao diện đã làm, bản phát hành đang ẩn.', 'Mỗi dịch vụ một biểu mẫu; trạng thái xử lý đồng bộ với cổng AP.'],
+    flow: `flowchart LR
+  A["Danh sách dịch vụ"] --> B["Biểu mẫu đăng ký"] --> C["Gửi đơn"]
+  A <--> D["Lịch sử đơn"] --> E["Chi tiết đơn / Đánh giá"]`,
+    shots: [
+      ['online-services', 'Danh sách dịch vụ', 'main', 'Tìm dịch vụ, mỗi dịch vụ có mô tả ngắn.'],
+      ['online-services-2', 'Danh sách dịch vụ — tiếp', 'main', ''],
+      ['online-services-register', 'Biểu mẫu đăng ký', 'action', 'Thông tin hệ thống tự điền, sinh viên điền phần đăng ký.'],
+      ['online-services-register-2', 'Biểu mẫu — phần dưới', 'action', 'Lý do, tài liệu đính kèm PDF, phí dịch vụ, lưu ý thanh toán.'],
+      ['online-services-history', 'Lịch sử đơn', 'main', 'Mã đơn, trạng thái, thời gian đăng ký.'],
+      ['online-services-history-detail', 'Chi tiết đơn', 'action', 'Các bước xử lý, thông báo từ phòng ban, đánh giá sao.'],
+    ],
+  },
+  {
+    key: 'qr', name: 'Quét QR / Sự kiện', ids: 'Chức năng 24', status: 'off',
+    desc: 'Quét mã QR để điểm danh sự kiện, hoạt động ngoại khoá.',
+    notes: ['Màn quét đã có; «Mã QR của tôi» và lịch sử đang phát triển.', 'Ảnh camera trong máy ảo là cảnh giả lập.'],
+    flow: `flowchart LR
+  A["Quét QR"] --> B["Xin quyền camera"] --> C["Khung quét"]
+  C --> D["Mã QR của tôi"] & E["Lịch sử"] & F["Chọn ảnh từ thư viện"]`,
+    shots: [
+      ['qr-permission', 'Xin quyền camera', 'action', 'Hộp thoại hệ thống khi lần đầu mở.'],
+      ['qr-scanner', 'Khung quét', 'main', 'Có bật đèn flash, chọn ảnh có sẵn.'],
+      ['qr-in-development', 'Đang phát triển', 'dev', 'Bấm «Mã QR của tôi».'],
+    ],
+  },
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const all = [];
+
+function render() {
+  const toc = $('#toc');
+  const host = $('#modules');
+  MODULES.forEach((m) => {
+    toc.insertAdjacentHTML('beforeend', `<li><a href="#${m.key}" data-key="${m.key}">${esc(m.name)}<small>${m.shots.length}</small></a></li>`);
+    const [stLabel, stCls] = STATUS[m.status];
+    const shots = m.shots.map(([id, title, kind, note]) => {
+      const index = all.push({ id, title, kind, note, mod: m.name }) - 1;
+      const [kLabel, kCls] = KIND[kind];
+      return `<figure class="shot" data-kind="${kind}">
+        <button type="button" data-i="${index}" aria-label="Xem lớn: ${esc(title)}"><img src="img/${id}.jpg" alt="${esc(title)}" loading="lazy" width="540" height="1200"></button>
+        <figcaption><b>${esc(title)}</b><span class="chip ${kCls}">${kLabel}</span>${note ? `<small>${esc(note)}</small>` : ''}</figcaption>
+      </figure>`;
+    }).join('');
+    host.insertAdjacentHTML('beforeend', `<section class="module" id="${m.key}">
+      <div class="mod-head">
+        <h2>${esc(m.name)} <span class="chip ${stCls}">${stLabel}</span></h2>
+        <div class="ids">${esc(m.ids)}</div>
+        <p>${esc(m.desc)}</p>
+        <ul class="mod-notes">${m.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+      </div>
+      ${m.flow ? `<div class="flow"><div class="flow-label">Luồng màn hình</div><pre class="mermaid">${esc(m.flow)}</pre></div>` : ''}
+      <div class="grid">${shots}</div>
+    </section>`);
+  });
+  $('#count').textContent = all.length;
+}
+
+let cur = 0;
+const lb = $('#lb');
+function show(i) {
+  cur = (i + all.length) % all.length;
+  const s = all[cur];
+  const [kLabel, kCls] = KIND[s.kind];
+  $('#lb-img').src = `img/${s.id}.jpg`;
+  $('#lb-img').alt = s.title;
+  $('#lb-mod').textContent = s.mod;
+  $('#lb-title').textContent = s.title;
+  $('#lb-kind').className = `chip ${kCls}`;
+  $('#lb-kind').textContent = kLabel;
+  $('#lb-note').textContent = s.note;
+  $('#lb-count').textContent = `${cur + 1} / ${all.length} · ← → để lật`;
+}
+
+render();
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('figure.shot button');
+  if (b) { show(Number(b.dataset.i)); lb.showModal(); }
+});
+$('#lb-prev').onclick = () => show(cur - 1);
+$('#lb-next').onclick = () => show(cur + 1);
+$('#lb-close').onclick = () => lb.close();
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb')) lb.close(); });
+document.addEventListener('keydown', (e) => {
+  if (!lb.open) return;
+  if (e.key === 'ArrowLeft') show(cur - 1);
+  if (e.key === 'ArrowRight') show(cur + 1);
+});
+
+document.querySelectorAll('.filter').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  const f = btn.dataset.f;
+  document.querySelectorAll('figure.shot').forEach((fig) => {
+    const k = fig.dataset.kind;
+    fig.hidden = f === 'main' ? k !== 'main' : f === 'states' ? !['loading', 'empty', 'error'].includes(k) : false;
+  });
+  document.querySelectorAll('section.module').forEach((sec) => {
+    sec.hidden = ![...sec.querySelectorAll('figure.shot')].some((fig) => !fig.hidden);
+  });
+}));
+
+// Đánh dấu mục đang xem trong mục lục.
+const links = [...document.querySelectorAll('#toc a')];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.dataset.key === en.target.id));
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('section.module').forEach((s) => io.observe(s));
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+</script>
+<script>mermaid.initialize({startOnLoad:false,theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});mermaid.run({querySelector:"pre.mermaid"});</script>
+</body>
+</html>
