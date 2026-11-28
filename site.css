@@ -112,3 +112,6 @@ button { font: inherit; color: inherit; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .chips a, .t-nav a, .s-nav a, .tabs a { transition: background .24s var(--ease-out), color .24s var(--ease-out), box-shadow .24s var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+.tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { flex: none; }
