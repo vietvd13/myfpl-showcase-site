@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="brand/app-icon.png?v=efad450-1795852060">
+<link rel="icon" href="brand/app-icon.png?v=489670f-1795852221">
 <title>Toàn cảnh MyFPL</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="site.css?v=efad450-1795852060">
+<link rel="stylesheet" href="site.css?v=489670f-1795852221">
 <style>
 /* Layout: trang giới thiệu sản phẩm — mở đầu với bộ ba màn hình, lưới thẻ chức năng, thanh chọn chức năng dính,
    rồi từng chức năng: mô tả + luồng, lưới màn hình. Ưu tiên điện thoại. Token ở site.css (lấy từ src/theme). */
@@ -35,19 +35,36 @@
   radial-gradient(120% 90% at 30% 10%, rgba(255, 255, 255, .35), transparent 60%),
   linear-gradient(145deg, #FB923C 0%, #F97316 45%, #EA580C 100%); }
 .stage::after { content: ""; position: absolute; inset: 40px 0 20px; border-radius: 40px; background-image: radial-gradient(rgba(255, 255, 255, .22) 1.2px, transparent 1.3px); background-size: 18px 18px; mask-image: linear-gradient(180deg, #000, transparent 75%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); }
-.phone { position: absolute; z-index: 1; width: 220px; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(124, 45, 18, .55), 0 0 0 1px rgba(255, 255, 255, .5); }
-.phone img { display: block; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; }
-.phone.p1 { left: 50%; top: 0; translate: -50% 0; width: 250px; z-index: 2; }
+.phone { position: absolute; z-index: 1; width: 230px; padding: 7px; border-radius: 40px; background: #1F1F22; box-shadow: inset 0 0 0 1.5px #44444C, 0 40px 70px -24px rgba(17, 24, 39, .5), 0 18px 30px -18px rgba(124, 45, 18, .35); }
+.phone::after { content: ""; position: absolute; top: 15px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #0B0B0C; }
+.phone img { display: block; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; border-radius: 33px; background: #fff; }
+.phone.p1 { left: 50%; top: 0; translate: -50% 0; width: 262px; z-index: 2; }
 .phone.p2 { left: 4%; top: 70px; rotate: -6deg; transform: translateX(calc(var(--spread, 0) * -28px)) rotate(calc(var(--spread, 0) * -3deg)); }
 .phone.p3 { right: 4%; top: 70px; rotate: 6deg; transform: translateX(calc(var(--spread, 0) * 28px)) rotate(calc(var(--spread, 0) * 3deg)); }
+
+/* Thẻ giao diện trôi quanh điện thoại — dựng bằng token của app */
+.ui-card { position: absolute; z-index: 4; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: var(--r-lg); box-shadow: 0 18px 40px -14px rgba(17, 24, 39, .28), 0 0 0 1px rgba(17, 24, 39, .04); display: flex; align-items: center; gap: 12px; padding: 12px 14px; animation: pop-in .8s var(--ease-emph) backwards, float 5s ease-in-out infinite; }
+.ui-card small { display: block; font-size: 12px; line-height: 17px; color: var(--text-3); font-weight: 500; }
+.ui-card b { display: block; font-size: 14.5px; line-height: 20px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.ui-ic { width: 36px; height: 36px; border-radius: 12px; background: var(--primary-muted); color: var(--primary); display: grid; place-items: center; flex: none; }
+.ui-ic svg { width: 18px; height: 18px; }
+.c1 { left: -6%; top: 18%; animation-delay: .9s, 1.7s; }
+.c2 { left: 2%; bottom: 12%; animation-delay: 1.05s, 2.2s; }
+.c2 .ui-time b { font-size: 16px; }
+.c2 .ui-main { min-width: 0; }
+.c3 { right: -4%; top: 40%; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 150px; animation-delay: 1.2s, 2.7s; }
+.c3 .big { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -.6px; }
+.c3 .big i { font-style: normal; font-size: 14px; font-weight: 600; color: var(--text-3); margin-left: 2px; }
+.c3 .bar { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+.c3 .bar i { display: block; width: 76%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary-light), var(--primary)); }
 
 /* Chuyển động phần mở đầu */
 .stage { perspective: 1400px; }
 .stage-tilt { position: absolute; inset: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .64s var(--ease-out); transform-style: preserve-3d; }
 .stage-float { position: absolute; inset: 0; animation: float 6s ease-in-out 1.4s infinite; }
 .stage-tilt::before, .stage-tilt::after { content: ""; position: absolute; inset: 40px 0 20px; border-radius: 40px; }
-.stage-tilt::before { background: radial-gradient(120% 90% at 30% 10%, rgba(255, 255, 255, .35), transparent 60%), linear-gradient(145deg, #FB923C 0%, #F97316 45%, #EA580C 100%); animation: fade .64s var(--ease-out) backwards; }
-.stage-tilt::after { background-image: radial-gradient(rgba(255, 255, 255, .22) 1.2px, transparent 1.3px); background-size: 18px 18px; mask-image: linear-gradient(180deg, #000, transparent 75%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); }
+.stage-tilt::before { background: radial-gradient(60% 55% at 50% 55%, rgba(251, 146, 60, .55), transparent 70%), radial-gradient(70% 60% at 85% 10%, rgba(200, 216, 231, .9), transparent 70%), linear-gradient(160deg, #FDE3CF 0%, #FFF4EB 60%, #F1F5F9 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); animation: fade .64s var(--ease-out) backwards; }
+.stage-tilt::after { background-image: radial-gradient(rgba(234, 88, 12, .14) 1.2px, transparent 1.3px); background-size: 18px 18px; mask-image: linear-gradient(180deg, #000, transparent 75%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); }
 .stage::before, .stage::after { display: none; }
 .phone { animation: pop-in .9s var(--ease-emph) backwards; transition: transform .4s var(--ease-out); }
 .phone.p1 { animation-delay: .25s; }
@@ -62,7 +79,7 @@
 dialog.viewer[open]::backdrop { animation: fade .24s var(--ease-out); }
 dialog.viewer[open] .v-stage img { animation: zoom-in .32s var(--ease-out); }
 dialog.viewer[open] .v-info { animation: sheet-in .32s var(--ease-out) .05s backwards; }
-@media (prefers-reduced-motion: reduce) { .stage-float, .phone, .hero-copy > *, .hero h1 em { animation: none; } .hero h1 em { color: var(--primary); background: none; } }
+@media (prefers-reduced-motion: reduce) { .stage-float, .phone, .ui-card, .hero-copy > *, .hero h1 em { animation: none; } .hero h1 em { color: var(--primary); background: none; } }
 
 /* ── Lưới chức năng ── */
 .features { padding-block: 24px 8px; }
@@ -111,7 +128,22 @@ dialog.viewer[open] .v-info { animation: sheet-in .32s var(--ease-out) .05s back
 .flow-src { min-height: 60px; display: block; width: max-content; margin-inline: auto; white-space: pre; font-family: var(--mono); font-size: 12px; color: var(--text-4); }
 .flow-src svg { display: block; max-width: none !important; height: auto; }
 
-.frames { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); gap: 32px 20px; }
+.frames { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 36px 24px; }
+
+/* ── Giao diện nổi bật ── */
+.showcase { padding-block: 24px 40px; }
+.showcase-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.showcase-head > div { min-width: 0; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-2); cursor: pointer; display: grid; place-items: center; transition: transform .18s var(--ease-out), color .18s var(--ease-out); }
+.arrows button:hover { color: var(--primary-text); }
+.arrows button:active { transform: scale(.94); }
+.arrows svg { width: 18px; height: 18px; }
+.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px max(var(--gutter), calc((100vw - 1240px) / 2 + 24px)) 32px; scroll-padding-inline: max(var(--gutter), calc((100vw - 1240px) / 2 + 24px)); -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }
+.rail a { flex: none; width: 300px; scroll-snap-align: start; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-3); transition: transform .32s var(--ease-out), box-shadow .32s var(--ease-out); }
+.rail a:hover { transform: translateY(-6px); box-shadow: var(--shadow-4); }
+.rail img { display: block; width: 100%; height: auto; aspect-ratio: 1290 / 2796; }
 .frame { margin: 0; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .frame-open { all: unset; display: block; cursor: zoom-in; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-2); transition: box-shadow .24s var(--ease-out), transform .24s var(--ease-out); -webkit-tap-highlight-color: transparent; }
 .frame-open:hover { box-shadow: var(--shadow-4); transform: translateY(-4px); }
@@ -187,10 +219,24 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
   .hero p { font-size: 16px; line-height: 24px; }
   .hero-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
   .hero-actions .btn { padding: 0 12px; font-size: 14.5px; }
-  .stage { height: 380px; }
-  .phone { width: 136px; border-radius: 20px; }
-  .phone.p1 { width: 166px; }
-  .phone.p2 { left: 0; top: 64px; } .phone.p3 { right: 0; top: 64px; }
+  .stage { height: 470px; }
+  .phone { width: 160px; padding: 5px; border-radius: 28px; }
+  .phone img { border-radius: 21px; }
+  .phone::after { top: 10px; width: 6px; height: 6px; margin-left: -3px; }
+  .phone.p1 { width: 200px; }
+  .ui-card { padding: 8px 10px; gap: 8px; border-radius: var(--r-md); }
+  .ui-card b { font-size: 12.5px; line-height: 17px; }
+  .ui-card small { font-size: 10.5px; line-height: 14px; }
+  .ui-ic { width: 28px; height: 28px; border-radius: 9px; }
+  .ui-ic svg { width: 15px; height: 15px; }
+  .c1 { left: 0; top: 6%; }
+  .c2 { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 4%; }
+  .c2 .ui-time b { font-size: 13px; }
+  .c2 .pill { height: 20px; font-size: 10.5px; padding: 0 7px; }
+  .c3 { right: 0; top: 34%; min-width: 0; padding: 8px 12px; }
+  .c3 .big { font-size: 22px; line-height: 26px; }
+  .c3 .bar { width: 90px; }
+  .phone.p2 { left: -2%; top: 72px; } .phone.p3 { right: -2%; top: 72px; }
   .stage-tilt::before, .stage-tilt::after { inset: 36px 0 12px; border-radius: 28px; }
   .features-head { margin-bottom: 20px; }
   .fgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -218,7 +264,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
 
 <header class="topnav">
   <div class="container topnav-in">
-    <a class="logo" href="./"><img src="brand/app-icon.png?v=efad450-1795852060" alt="" width="30" height="30"><span>MyFPL</span></a>
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=489670f-1795852221" alt="" width="30" height="30"><span>MyFPL</span></a>
     <nav class="tabs" aria-label="Trang">
       <a href="./" aria-current="page">Màn hình</a>
       <a href="design.html">Thiết kế</a>
@@ -226,14 +272,14 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
       <a href="store.html">Store</a>
     </nav>
     <span class="spacer"></span>
-    <img class="org" src="brand/logo.png?v=efad450-1795852060" alt="FPT Education · FPT Polytechnic" width="77" height="26">
+    <img class="org" src="brand/logo.png?v=489670f-1795852221" alt="FPT Education · FPT Polytechnic" width="77" height="26">
   </div>
 </header>
 
 <section class="hero">
   <div class="container hero-in">
     <div class="hero-copy">
-      <div class="hero-app"><img src="brand/app-icon.png?v=efad450-1795852060" alt="" width="56" height="56"><span><b>MyFPL</b>Ứng dụng dành cho sinh viên FPT Polytechnic</span></div>
+      <div class="hero-app"><img src="brand/app-icon.png?v=489670f-1795852221" alt="" width="56" height="56"><span><b>MyFPL</b>Ứng dụng dành cho sinh viên FPT Polytechnic</span></div>
       <h1>Mọi việc học tập, <em>gói gọn trong một ứng dụng.</em></h1>
       <p>Lịch học, bảng điểm, học phí, bảng tin và hỗ trợ sinh viên. Trang này tổng hợp toàn bộ màn hình của ứng dụng, sắp xếp theo chức năng, kèm luồng thao tác và ghi chú.</p>
       <div class="hero-actions">
@@ -244,11 +290,32 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <div class="stage-tilt"><div class="stage-float">
-        <div class="phone p2"><img src="img/schedule-today.jpg?v=efad450-1795852060" alt=""></div>
-        <div class="phone p3"><img src="img/grades.jpg?v=efad450-1795852060" alt=""></div>
-        <div class="phone p1"><img src="img/home.jpg?v=efad450-1795852060" alt=""></div>
+        <div class="phone p2"><img src="img/grades.jpg?v=489670f-1795852221" alt=""></div>
+        <div class="phone p3"><img src="img/finance.jpg?v=489670f-1795852221" alt=""></div>
+        <div class="phone p1"><img src="img/schedule-today.jpg?v=489670f-1795852221" alt=""></div>
+        <div class="ui-card c1"><span class="ui-ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg></span><span><small>Tiếp theo</small><b>Bắt đầu sau 32 phút</b></span></div>
+        <div class="ui-card c2"><span class="ui-time"><b>09:25</b><small>11:25</small></span><span class="ui-main"><b>Lập trình React Native</b><small>MOB306 · P.301 · Tòa T</small></span><span class="pill live">Có mặt</span></div>
+        <div class="ui-card c3"><small>Điểm TB thang 10</small><b class="big">7.60<i>/10</i></b><span class="bar"><i></i></span></div>
       </div></div>
     </div>
+  </div>
+</section>
+
+<section class="showcase" aria-labelledby="showcase-title">
+  <div class="container showcase-head">
+    <div>
+      <h2 class="section-title" id="showcase-title">Giao diện nổi bật</h2>
+      <p class="section-lede">Những màn hình sinh viên dùng nhiều nhất. Vuốt ngang để xem, chạm vào ảnh để mở chức năng.</p>
+    </div>
+    <div class="arrows"><button type="button" id="rail-prev" aria-label="Ảnh trước"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 4-6 6 6 6"/></svg></button><button type="button" id="rail-next" aria-label="Ảnh sau"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 4 6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail">
+    <a href="#xem-lich"><img src="store/showcase/01-schedule-today.jpg?v=489670f-1795852221" alt="Lịch học luôn trong tầm tay" width="720" height="1560" loading="lazy"></a>
+    <a href="#xem-lich"><img src="store/showcase/02-schedule-week.jpg?v=489670f-1795852221" alt="Xem lịch theo cách của bạn" width="720" height="1560" loading="lazy"></a>
+    <a href="#hoc-tap"><img src="store/showcase/03-grades.jpg?v=489670f-1795852221" alt="Bảng điểm rõ ràng từng môn" width="720" height="1560" loading="lazy"></a>
+    <a href="#tai-chinh"><img src="store/showcase/04-finance.jpg?v=489670f-1795852221" alt="Học phí dễ theo dõi" width="720" height="1560" loading="lazy"></a>
+    <a href="#bang-tin"><img src="store/showcase/05-news.jpg?v=489670f-1795852221" alt="Tin tức từ nhà trường" width="720" height="1560" loading="lazy"></a>
+    <a href="#ho-tro"><img src="store/showcase/06-support.jpg?v=489670f-1795852221" alt="Hỗ trợ khi bạn cần" width="720" height="1560" loading="lazy"></a>
   </div>
 </section>
 
@@ -317,7 +384,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
   </div>
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js?v=efad450-1795852060"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js?v=489670f-1795852221"></script>
 <script>
 const KIND = { main: 'Màn chính', action: 'Thao tác', loading: 'Đang tải', empty: 'Không có dữ liệu', error: 'Lỗi', dev: 'Sắp ra mắt' };
 const STATUS = { live: 'Đã hoạt động', part: 'Hoạt động một phần', off: 'Chưa phát hành' };
@@ -534,7 +601,7 @@ const fnText = (m) => (m.fn ? `Chức năng số ${m.fn}` : '');
 
 function render() {
   $('#fgrid').innerHTML = MODULES.map((m) => `<a class="fcard" href="#${m.key}">
-    <div class="fthumb"><img src="img/${m.cover}.jpg?v=efad450-1795852060" alt="" loading="lazy"></div>
+    <div class="fthumb"><img src="img/${m.cover}.jpg?v=489670f-1795852221" alt="" loading="lazy"></div>
     <div class="fbody">
       <div class="row"><h3>${esc(m.name)}</h3><span class="pill ${m.status}">${STATUS[m.status]}</span></div>
       <p>${esc(m.desc)}</p>
@@ -552,7 +619,7 @@ function render() {
       ${m.flow ? `<div class="flow"><div class="flow-label">Luồng thao tác</div><div class="flow-body"><div class="flow-src">${esc(m.flow)}</div></div></div>` : ''}
     </div>
     <div class="frames">${m.list.map((s) => `<figure class="frame" data-i="${s.index}" id="${s.code}">
-      <button type="button" class="frame-open" data-i="${s.index}" aria-label="Xem lớn ${s.code}: ${esc(s.title)}"><img src="img/${s.id}.jpg?v=efad450-1795852060" alt="${esc(s.title)}" loading="lazy" decoding="async" width="540" height="1200"></button>
+      <button type="button" class="frame-open" data-i="${s.index}" aria-label="Xem lớn ${s.code}: ${esc(s.title)}"><img src="img/${s.id}.jpg?v=489670f-1795852221" alt="${esc(s.title)}" loading="lazy" decoding="async" width="540" height="1200"></button>
       <figcaption><div class="t"><b>${esc(s.title)}</b><span class="mono">${s.code}</span></div>${s.kind === 'main' ? '' : `<span class="pill ${s.kind}">${KIND[s.kind]}</span>`}</figcaption>
     </figure>`).join('')}</div>
   </section>`).join('');
@@ -586,7 +653,7 @@ function open(i, writeHash = true) {
   if (viewer.open && $('#v-img').animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $('#v-img').animate([{ opacity: 0.3, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
   }
-  $('#v-img').src = `img/${cur.id}.jpg?v=efad450-1795852060`;
+  $('#v-img').src = `img/${cur.id}.jpg?v=489670f-1795852221`;
   $('#v-img').alt = cur.title;
   $('#v-mod').textContent = cur.mod.name;
   $('#v-code').textContent = cur.code;
@@ -595,7 +662,7 @@ function open(i, writeHash = true) {
   $('#v-note').textContent = cur.note || '';
   $('#v-note').hidden = !cur.note;
   $('#v-count').textContent = `${list.indexOf(cur) + 1}/${list.length} trong ${cur.mod.name}`;
-  $('#v-thumbs').innerHTML = list.map((s) => `<button data-i="${s.index}" aria-label="${s.code}" aria-current="${s === cur}"><img src="img/${s.id}.jpg?v=efad450-1795852060" alt=""></button>`).join('');
+  $('#v-thumbs').innerHTML = list.map((s) => `<button data-i="${s.index}" aria-label="${s.code}" aria-current="${s === cur}"><img src="img/${s.id}.jpg?v=489670f-1795852221" alt=""></button>`).join('');
   $('#v-thumbs [aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#v-copy').textContent = 'Sao chép đường dẫn';
   if (!viewer.open) { viewer.showModal(); document.documentElement.style.overflow = 'hidden'; }
@@ -691,6 +758,14 @@ if (window.mermaid) {
   document.fonts.ready.then(() => window.mermaid.run({ nodes: $$('.flow-src') })).catch(() => {});
 }
 
+/* Dải giao diện nổi bật */
+(() => {
+  const rail = $('#rail');
+  const by = (d) => rail.scrollBy({ left: d * (rail.querySelector('a').offsetWidth + 20), behavior: 'smooth' });
+  $('#rail-prev').onclick = () => by(-1);
+  $('#rail-next').onclick = () => by(1);
+})();
+
 /* Phần mở đầu: nghiêng theo con trỏ (máy tính), tách hai màn hình bên khi cuộn */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -716,4 +791,4 @@ if (window.mermaid) {
   }, { passive: true });
 })();
 </script>
-<script src="site.js?v=efad450-1795852060"></script>
+<script src="site.js?v=489670f-1795852221"></script>

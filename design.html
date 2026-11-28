@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Thiết kế MyFPL</title>
-<link rel="icon" href="brand/app-icon.png?v=efad450-1795852060">
+<link rel="icon" href="brand/app-icon.png?v=489670f-1795852221">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="site.css?v=efad450-1795852060">
+<link rel="stylesheet" href="site.css?v=489670f-1795852221">
 <style>
 /* Layout: thuyết minh thiết kế đọc từ trên xuống như một buổi trình bày — mục tiêu, nguyên tắc, màn hình có chú thích,
    trạng thái, điều hướng, góp ý người dùng đã xử lý, bảo mật. */
@@ -49,7 +49,8 @@
 .walk.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
 .walk.flip .shot { order: 2; }
 .shot { position: relative; justify-self: center; width: 100%; max-width: 340px; }
-.shot img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: var(--shadow-3), 0 0 0 1px var(--border); }
+.shot { padding: 7px; border-radius: 40px; background: #1F1F22; box-shadow: inset 0 0 0 1.5px #44444C, 0 30px 60px -24px rgba(17, 24, 39, .45); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 33px; background: #fff; }
 .pin { position: absolute; translate: -50% -50%; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, .45); cursor: pointer; transition: transform .24s var(--ease-emph); }
 .pin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--primary); animation: ping 2.4s var(--ease-out) infinite; }
 .pin.on { transform: scale(1.25); }
@@ -135,7 +136,7 @@
 
 <header class="topnav">
   <div class="container topnav-in">
-    <a class="logo" href="./"><img src="brand/app-icon.png?v=efad450-1795852060" alt="" width="30" height="30"><span>MyFPL</span></a>
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=489670f-1795852221" alt="" width="30" height="30"><span>MyFPL</span></a>
     <nav class="tabs" aria-label="Trang">
       <a href="./">Màn hình</a>
       <a href="design.html" aria-current="page">Thiết kế</a>
@@ -143,7 +144,7 @@
       <a href="store.html">Store</a>
     </nav>
     <span class="spacer"></span>
-    <img class="org" src="brand/logo.png?v=efad450-1795852060" alt="FPT Education · FPT Polytechnic" width="77" height="26">
+    <img class="org" src="brand/logo.png?v=489670f-1795852221" alt="FPT Education · FPT Polytechnic" width="77" height="26">
   </div>
 </header>
 
@@ -161,9 +162,9 @@
       <p>Xem lịch, xem điểm và kiểm tra học phí là ba lý do chính khiến sinh viên mở ứng dụng. Cả ba đều nằm ngay trên thanh điều hướng dưới hoặc lưới truy cập nhanh ở Trang chủ.</p>
     </div>
     <div class="goals">
-      <div class="goal"><div class="goal-img"><img src="img/schedule-today.jpg?v=efad450-1795852060" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Thanh điều hướng</span><b>Hôm nay học gì, ở đâu?</b><p>Tab Xem lịch mở thẳng vào lịch hôm nay, buổi sắp diễn ra được đưa lên đầu kèm thời gian còn lại.</p></div></div>
-      <div class="goal"><div class="goal-img"><img src="img/grades.jpg?v=efad450-1795852060" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Thanh điều hướng</span><b>Kết quả học tập ra sao?</b><p>Tab Học tập mở ngay điểm trung bình, tín chỉ tích lũy và trạng thái từng môn.</p></div></div>
-      <div class="goal"><div class="goal-img"><img src="img/finance.jpg?v=efad450-1795852060" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Trang chủ</span><b>Còn phải nộp bao nhiêu?</b><p>Mục Học phí trong Truy cập nhanh hiển thị số dư, khoản cần nộp và nút thanh toán.</p></div></div>
+      <div class="goal"><div class="goal-img"><img src="img/schedule-today.jpg?v=489670f-1795852221" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Thanh điều hướng</span><b>Hôm nay học gì, ở đâu?</b><p>Tab Xem lịch mở thẳng vào lịch hôm nay, buổi sắp diễn ra được đưa lên đầu kèm thời gian còn lại.</p></div></div>
+      <div class="goal"><div class="goal-img"><img src="img/grades.jpg?v=489670f-1795852221" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Thanh điều hướng</span><b>Kết quả học tập ra sao?</b><p>Tab Học tập mở ngay điểm trung bình, tín chỉ tích lũy và trạng thái từng môn.</p></div></div>
+      <div class="goal"><div class="goal-img"><img src="img/finance.jpg?v=489670f-1795852221" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Trang chủ</span><b>Còn phải nộp bao nhiêu?</b><p>Mục Học phí trong Truy cập nhanh hiển thị số dư, khoản cần nộp và nút thanh toán.</p></div></div>
     </div>
   </section>
 
@@ -198,9 +199,9 @@
       <p>Mỗi màn hình chính có đủ ba trạng thái phụ. Khung xương lúc tải giữ đúng bố cục để nội dung không bị nhảy; khi lỗi, ứng dụng nói rõ nguyên nhân và có nút thử lại. Trang Màn hình có đủ các trạng thái này cho từng chức năng.</p>
     </div>
     <div class="states">
-      <div class="state"><img src="img/schedule-loading.jpg?v=efad450-1795852060" alt="Lịch đang tải" loading="lazy"><div><b>Đang tải</b><p>Khung xương giữ bố cục.</p></div></div>
-      <div class="state"><img src="img/schedule-empty.jpg?v=efad450-1795852060" alt="Không có lịch" loading="lazy"><div><b>Không có dữ liệu</b><p>Nói rõ vì sao trống.</p></div></div>
-      <div class="state"><img src="img/schedule-error.jpg?v=efad450-1795852060" alt="Không tải được lịch" loading="lazy"><div><b>Lỗi</b><p>Nêu nguyên nhân, có nút thử lại.</p></div></div>
+      <div class="state"><img src="img/schedule-loading.jpg?v=489670f-1795852221" alt="Lịch đang tải" loading="lazy"><div><b>Đang tải</b><p>Khung xương giữ bố cục.</p></div></div>
+      <div class="state"><img src="img/schedule-empty.jpg?v=489670f-1795852221" alt="Không có lịch" loading="lazy"><div><b>Không có dữ liệu</b><p>Nói rõ vì sao trống.</p></div></div>
+      <div class="state"><img src="img/schedule-error.jpg?v=489670f-1795852221" alt="Không tải được lịch" loading="lazy"><div><b>Lỗi</b><p>Nêu nguyên nhân, có nút thử lại.</p></div></div>
     </div>
   </section>
 
@@ -290,7 +291,7 @@ const WALKS = [
 ];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 document.getElementById('walks').innerHTML = WALKS.map((w, wi) => `<article class="walk${w.flip ? ' flip' : ''}" data-w="${wi}">
-  <div class="shot"><img src="img/${w.img}.jpg?v=efad450-1795852060" alt="Màn hình ${esc(w.title)}" loading="lazy" width="540" height="1200">
+  <div class="shot"><img src="img/${w.img}.jpg?v=489670f-1795852221" alt="Màn hình ${esc(w.title)}" loading="lazy" width="540" height="1200">
     ${w.pins.map(([x, y], i) => `<button class="pin" type="button" style="left:${w.flip ? 0 : 100}%;top:${y}%" data-i="${i}" aria-label="Chú thích ${i + 1}">${i + 1}</button>`).join('')}</div>
   <div class="walk-copy"><h3>${esc(w.title)}</h3><p>${esc(w.lead)}</p>
     <ol class="notes">${w.pins.map(([, , t, d], i) => `<li data-i="${i}"><span>${i + 1}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></li>`).join('')}</ol></div>
@@ -313,6 +314,6 @@ document.querySelectorAll('.walk').forEach((walk) => {
   });
 });
 </script>
-<script src="site.js?v=efad450-1795852060"></script>
+<script src="site.js?v=489670f-1795852221"></script>
 </body>
 </html>

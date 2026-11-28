@@ -94,7 +94,8 @@ button { font: inherit; color: inherit; }
   .topnav-in { gap: 12px; height: 56px; }
   .logo span { display: none; }
   .org { display: none; }
-  .tabs a { padding: 0 10px; font-size: 13.5px; }
+  .tabs { gap: 0; }
+  .tabs a { padding: 0 9px; font-size: 13px; }
   .section-title { font-size: 24px; line-height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
